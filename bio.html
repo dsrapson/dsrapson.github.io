@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biography | David S. Rapson</title>
+  <style>
+    :root {
+      --text: #222222;
+      --muted: #4b5563;
+      --light: #6b7280;
+      --line: #e0e0e0;
+      --bg: #ffffff;
+      --link: #0b6e99;
+      --link-hover: #084c6a;
+      --accent: #111827;
+      --sidebar-width: 320px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .topbar {
+      background: #f8f9fa;
+      border-bottom: 1px solid var(--line);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      height: 48px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar nav { display: flex; gap: 32px; align-items: center; }
+    .topbar nav a { font-size: 14px; color: var(--muted); }
+    .topbar nav a:hover { color: var(--link); text-decoration: none; }
+
+    .dark-toggle {
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .dark-toggle:hover { background: var(--line); }
+
+    /* Dark mode */
+    body.dark {
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --light: #64748b;
+      --line: #334155;
+      --bg: #0f172a;
+      --link: #60a5fa;
+      --link-hover: #93c5fd;
+      --accent: #f1f5f9;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body.dark .topbar  { background: #1e293b; }
+    body.dark .sidebar { background: #0f172a; }
+    body.dark .footer  { background: #1e293b; }
+
+    .page-body {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      min-height: calc(100vh - 48px);
+      align-items: start;
+    }
+
+    .sidebar {
+      padding: 28px 20px 40px 28px;
+      position: sticky;
+      top: 48px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+    }
+
+    .portrait {
+      width: 100%;
+      max-width: 210px;
+      height: auto;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .icon-links {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      align-items: center;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+      opacity: 0.88;
+      transition: opacity 0.15s;
+    }
+    .icon-link:hover { opacity: 1; text-decoration: none; }
+
+    .icon-link img {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+
+    .sidebar-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .sidebar .affiliations {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sidebar .affiliation {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .sidebar .affiliation .role {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    .sidebar .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+    }
+
+    .main {
+      padding: 28px 36px 60px 36px;
+      max-width: 860px;
+    }
+
+    .intro-block {
+      font-size: 14.5px;
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+    .intro-block p { margin-bottom: 16px; }
+
+    .section {
+      margin-bottom: 32px;
+      scroll-margin-top: 60px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    ol.pubs, ol.media {
+      padding-left: 20px;
+      font-size: 14.5px;
+    }
+
+    ol.pubs li,
+    ol.media li {
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .paper-title {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .coauthors { color: var(--muted); }
+    .venue     { color: var(--muted); }
+    .extra     { color: var(--muted); font-style: italic; }
+
+    .small-links {
+      font-size: 13.5px;
+      margin-top: 2px;
+    }
+    .small-links a { color: var(--link); }
+
+    .footer {
+      font-size: 12.5px;
+      color: var(--light);
+      margin-top: 20px;
+      padding: 16px 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 860px) {
+      .page-body {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 20px;
+        max-height: none;
+      }
+      .portrait {
+        max-width: 160px;
+        margin-bottom: 14px;
+      }
+      .main {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="bio.html" aria-current="page">Bio</a>
+      <a href="index.html#working-papers">Working Papers</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#book-chapters">Book Chapters</a>
+      <!-- <a href="index.html#media">Media &amp; Talks</a> -->
+      <a href="files/Rapson_CV_2026.pdf" target="_blank" rel="noopener noreferrer">Curriculum Vitae</a>
+    </nav>
+    <button class="dark-toggle" onclick="document.body.classList.toggle('dark'); this.textContent = document.body.classList.contains('dark') ? '&#9788; Light' : '&#9790; Dark'">&#9790; Dark</button>
+  </header>
+
+  <div class="page-body">
+
+    <aside class="sidebar">
+      <img class="portrait" src="files/profile.jpg" alt="David S. Rapson" />
+
+      <div class="icon-links">
+        <a class="icon-link" href="https://scholar.google.com/citations?user=DGlc-toAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar"><img src="web/gs.png" alt="Google Scholar"></a>
+        <a class="icon-link" href="files/Rapson_CV_2026.pdf" target="_blank" rel="noopener noreferrer" title="Curriculum Vitae"><img src="web/cv.png" alt="CV"></a>
+        <a class="icon-link" href="https://economics.ucdavis.edu/people/dsrapson" target="_blank" rel="noopener noreferrer" title="UC Davis"><img src="web/ucd.png" alt="UC Davis"></a>
+        <a class="icon-link" href="https://x.com/RapsonEnergy" target="_blank" rel="noopener noreferrer" title="X / Twitter"><img src="web/X.png" alt="X / Twitter"></a>
+      </div>
+
+      <div class="sidebar-name">David S. Rapson</div>
+
+      <div class="affiliations">
+        <div class="affiliation">
+          <span class="role">Chancellor's Leadership Professor</span>
+          Department of Economics<br>
+          University of California, Davis<br>
+          Davis, CA 95616<br>
+          Email: <a href="mailto:dsrapson@ucdavis.edu">dsrapson@ucdavis.edu</a>
+        </div>
+      </div>
+
+      <div class="quick-links">
+        <a href="files/Rapson_CV_2026.pdf" target="_blank" rel="noopener noreferrer">Curriculum Vitae</a>
+        <a href="https://scholar.google.com/citations?user=DGlc-toAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="section" id="bio">
+        <h2>Biography</h2>
+        <div class="intro-block">
+          <p>I am an economist specializing in industrial organization, energy markets, and public policy. My research examines how consumers and firms respond to economic incentives, how markets function under regulatory and infrastructure constraints, and how firms and governments can make better decisions in rapidly evolving markets.</p>
+          <p>My work combines economic theory with rigorous empirical analysis, including large-scale field experiments and quasi-experimental methods. Current research spans electricity and natural gas markets, transportation and electrification, pricing strategy, and the economic consequences of regulation. My research has appeared in the <em>American Economic Review</em>, <em>RAND Journal of Economics</em>, <em>Journal of Public Economics</em>, <em>Journal of Economic Perspectives</em>, <em>Science</em>, and <em>Nature</em>, among other leading journals.</p>
+          <p>I am the Chancellor's Leadership Professor of Economics at the University of California, Davis, and Co-Director of the Davis Energy Economics Program. I previously served as a policy advisor at the Federal Reserve Bank of Dallas, where I helped establish the Center for Energy and the Economy.</p>
+          <p>In addition to my academic research, I provide economic consulting and expert analysis to private-sector clients and government agencies on matters involving market competition, pricing, regulation, and business strategy. My experience includes expert economic analysis and testimony in regulatory proceedings before the California Public Utilities Commission.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    &copy; David S. Rapson. Department of Economics, University of California, Davis.
+  </footer>
+
+</body>
+</html>
